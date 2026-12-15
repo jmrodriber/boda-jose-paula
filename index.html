@@ -202,11 +202,11 @@ nav {
             rgba(0,0,0,0.12) 40%,
             rgba(0,0,0,0.60)
         ),
-        url('nosotros.jpg');
+        url('./nosotros.jpeg');
 
     background-color: #89907D;
     background-size: cover;
-    background-position: center 45%;
+    background-position: center top;
     background-repeat: no-repeat;
 
     display: flex;
@@ -220,7 +220,7 @@ nav {
 }
 
 .portada h1 {
-    font-size: clamp(65px, 10vw, 135px);
+    font-size: clamp(48px, 8vw, 120px);
     line-height: 0.95;
     font-style: italic;
     margin: 25px 0;
@@ -464,21 +464,28 @@ nav {
 
 .foto-pareja {
     padding: 0;
-    height: 500px;
-    background:
-        linear-gradient(
-            rgba(0,0,0,0.20),
-            rgba(0,0,0,0.20)
-        ),
-        url('nosotros.jpeg');
+    position: relative;
+    background: var(--verde);
+    display: grid;
+    justify-items: center;
+    align-items: end;
+}
 
-    background-color: var(--verde);
-    background-size: cover;
-    background-position: center;
+.foto-pareja-imagen {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 85svh;
+    object-fit: contain;
+    grid-area: 1 / 1;
+}
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.foto-pareja h2 {
+    grid-area: 1 / 1;
+    z-index: 1;
+    width: 100%;
+    margin: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,.65));
 }
 
 .foto-pareja h2 {
@@ -635,12 +642,12 @@ footer .fecha {
 
     .portada {
         min-height: calc(100svh - 65px);
-        background-position: center;
+        background-position: center top;
         padding-bottom: 60px;
     }
 
     .portada h1 {
-        font-size: clamp(55px, 14vw, 85px);
+        font-size: clamp(36px, 9vw, 70px);
     }
 
     .portada .etiqueta {
@@ -657,8 +664,8 @@ footer .fecha {
         letter-spacing: 1px;
     }
 
-    .foto-pareja {
-        height: 380px;
+    .foto-pareja h2 {
+        font-size: clamp(30px, 7vw, 48px);
     }
 
     .timeline-evento {
@@ -696,6 +703,12 @@ footer .fecha {
 
 }
 
+/* Ajustes de nombres y lugares */
+.portada h1 span { display: inline-block; }
+.portada h1 .amp { margin: 0 .12em; font-size: .85em; }
+.evento-imagen { display: block; max-width: 500px; height: clamp(220px, 30vw, 340px); aspect-ratio: auto; margin: 25px auto; }
+.evento .boton { margin-top: auto; }
+.evento p:last-of-type { margin-bottom: 25px; }
 </style>
 
 </head>
@@ -757,7 +770,7 @@ footer .fecha {
         Nos casamos
     </div>
 
-    <h1>José María&amp; Paula</h1>
+    <h1><span>José María</span> <span class="amp">&amp;</span> <span>Paula</span></h1>
 
     <div class="separador"></div>
 
@@ -900,10 +913,9 @@ footer .fecha {
 
                 <img
                     class="evento-imagen"
-                    src="iglesia.png"
+                    src="./Iglesia.jpeg"
                     alt="Ilustración de la Iglesia de San Sebastián"
                     loading="lazy"
-                    onerror="this.hidden=true; this.style.display='none';"
                 >
 
                 <div class="nombre-lugar">
@@ -940,7 +952,7 @@ footer .fecha {
 
                 <img
                     class="evento-imagen"
-                    src="hacienda.png"
+                    src="./hacienda.png"
                     alt="Ilustración de Hacienda Los Ángeles"
                     loading="lazy"
                 >
@@ -1059,6 +1071,7 @@ footer .fecha {
 ================================== -->
 
 <section class="foto-pareja">
+    <img class="foto-pareja-imagen" src="./nosotros.jpeg" alt="José María y Paula" loading="lazy">
 
     <h2>
         Lo mejor está por llegar
