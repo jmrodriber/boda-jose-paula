@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>José & Paula | Nuestra boda</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --crema: #F7F4ED;
+    --verde: #626D50;
+    --dorado: #B39B72;
+    --texto: #45483F;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--crema);
+    color: var(--texto);
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    line-height: 1.8;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 400;
+}
+
+h2 {
+    font-size: 48px;
+    color: var(--verde);
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 14px;
+    max-width: 600px;
+    margin: 15px auto;
+}
+
+section {
+    padding: 85px 25px;
+}
+
+.etiqueta {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.portada {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(
+        ellipse at center,
+        #faf8f2,
+        #e6e5d7
+    );
+    position: relative;
+}
+
+.marco {
+    position: absolute;
+    inset: 20px;
+    border: 1px solid var(--dorado);
+    pointer-events: none;
+}
+
+.iniciales {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 45px;
+    color: var(--dorado);
+    margin-bottom: 35px;
+}
+
+.portada h1 {
+    font-size: clamp(65px, 12vw, 115px);
+    line-height: 1.1;
+    color: var(--verde);
+    font-style: italic;
+    margin: 25px 0;
+}
+
+.fecha {
+    letter-spacing: 7px;
+    font-size: 18px;
+}
+
+.flecha {
+    margin-top: 60px;
+    color: var(--verde);
+    font-size: 25px;
+    text-decoration: none;
+    animation: bajar 2s infinite;
+}
+
+@keyframes bajar {
+    50% { transform: translateY(10px); }
+}
+
+.separador {
+    width: 65px;
+    height: 1px;
+    background: var(--dorado);
+    margin: 30px auto;
+}
+
+.verde {
+    background: var(--verde);
+    color: white;
+}
+
+.verde h2 {
+    color: white;
+}
+
+.contador {
+    display: flex;
+    justify-content: center;
+    gap: clamp(12px, 4vw, 40px);
+    margin-top: 35px;
+}
+
+.numero {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(35px, 8vw, 65px);
+    line-height: 1.2;
+}
+
+.unidad {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.icono {
+    font-size: 38px;
+    color: var(--dorado);
+    margin-bottom: 15px;
+}
+
+.boton {
+    display: inline-block;
+    background: var(--verde);
+    color: white;
+    padding: 14px 30px;
+    margin-top: 25px;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    border: 1px solid var(--verde);
+    transition: 0.3s;
+}
+
+.boton:hover {
+    background: transparent;
+    color: var(--verde);
+}
+
+.boton-claro {
+    background: var(--crema);
+    color: var(--verde);
+    border-color: var(--crema);
+}
+
+.boton-claro:hover {
+    background: transparent;
+    color: white;
+}
+
+.evento {
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 35px 20px;
+    border: 1px solid #d6cebd;
+}
+
+.evento h3 {
+    font-size: 32px;
+    color: var(--verde);
+}
+
+.horario {
+    max-width: 350px;
+    margin: 40px auto;
+}
+
+.hora {
+    padding: 20px;
+    border-bottom: 1px solid #d6cebd;
+}
+
+.hora strong {
+    color: var(--verde);
+    letter-spacing: 3px;
+}
+
+.foto {
+    display: block;
+    width: 100%;
+    max-height: 650px;
+    object-fit: cover;
+}
+
+footer {
+    padding: 60px 20px;
+}
+
+footer h2 {
+    font-style: italic;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PORTADA -->
+
+<section class="portada">
+    <div class="marco"></div>
+
+    <div class="iniciales">J &amp; P</div>
+
+    <div class="etiqueta">Nos casamos</div>
+
+    <h1>José &amp; Paula</h1>
+
+    <div class="separador"></div>
+
+    <div class="fecha">03 · 09 · 2027</div>
+
+    <a class="flecha" href="#bienvenida"
+       aria-label="Continuar">↓</a>
+</section>
+
+
+<!-- BIENVENIDA -->
+
+<section id="bienvenida">
+
+    <div class="etiqueta">Nuestra boda</div>
+
+    <div class="separador"></div>
+
+    <h2>¡Nos casamos!</h2>
+
+    <p>
+        Hay momentos en la vida que son especiales
+        por sí solos, pero compartirlos con las
+        personas que queremos los hace inolvidables.
+    </p>
+
+    <p>
+        Nos encantaría que nos acompañaras
+        en el comienzo de esta nueva etapa.
+    </p>
+
+    <p>¡Te esperamos!</p>
+
+</section>
+
+
+<!-- CUENTA ATRÁS -->
+
+<section class="verde">
+
+    <div class="etiqueta">Cada vez queda menos</div>
+
+    <h2>Para nuestro gran día</h2>
+
+    <div class="contador">
+
+        <div>
+            <div class="numero" id="dias">00</div>
+            <div class="unidad">Días</div>
+        </div>
+
+        <div>
+            <div class="numero" id="horas">00</div>
+            <div class="unidad">Horas</div>
+        </div>
+
+        <div>
+            <div class="numero" id="minutos">00</div>
+            <div class="unidad">Minutos</div>
+        </div>
+
+        <div>
+            <div class="numero" id="segundos">00</div>
+            <div class="unidad">Segundos</div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LUGARES -->
+
+<section>
+
+    <div class="etiqueta">Dónde y cuándo</div>
+
+    <h2>El gran día</h2>
+
+    <div class="evento">
+
+        <div class="icono">♧</div>
+
+        <h3>La ceremonia</h3>
+
+        <p>Iglesia de San Sebastián</p>
+
+        <p>Viernes, 3 de septiembre de 2027</p>
+
+        <p><strong>18:30 h</strong></p>
+
+    </div>
+
+    <div class="evento">
+
+        <div class="icono">♧</div>
+
+        <h3>La celebración</h3>
+
+        <p>
+            Muy pronto compartiremos
+            todos los detalles.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ITINERARIO -->
+
+<section>
+
+    <div class="etiqueta">Un día inolvidable</div>
+
+    <h2>El itinerario</h2>
+
+    <div class="horario">
+
+        <div class="hora">
+            <strong>18:30 H</strong>
+            <p>Ceremonia religiosa</p>
+        </div>
+
+        <div class="hora">
+            <p>Cóctel de bienvenida</p>
+        </div>
+
+        <div class="hora">
+            <p>Banquete</p>
+        </div>
+
+        <div class="hora">
+            <p>¡Que empiece la fiesta!</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TRANSPORTE -->
+
+<section>
+
+    <h2>Transporte</h2>
+
+    <p>
+        Próximamente os informaremos sobre
+        las opciones de transporte y los horarios.
+    </p>
+
+</section>
+
+
+<!-- CONFIRMACIÓN -->
+
+<section class="verde">
+
+    <div class="etiqueta">Contamos contigo</div>
+
+    <h2>¿Nos acompañas?</h2>
+
+    <p>
+        Nos hace mucha ilusión celebrar
+        este día contigo.
+    </p>
+
+    <p>
+        Por favor, confirma tu asistencia
+        a través de nuestro formulario.
+    </p>
+
+    <a class="boton boton-claro"
+       id="confirmar"
+       href="#"
+       target="_blank"
+       rel="noopener noreferrer">
+        CONFIRMAR ASISTENCIA
+    </a>
+
+</section>
+
+
+<!-- DESPEDIDA -->
+
+<footer>
+
+    <div class="etiqueta">Con todo nuestro cariño</div>
+
+    <h2>José &amp; Paula</h2>
+
+    <div class="separador"></div>
+
+    <p>03 · 09 · 2027</p>
+
+    <p>¡Nos vemos muy pronto!</p>
+
+</footer>
+
+
+<script>
+
+// ENLACE DE GOOGLE FORMS
+
+const formulario = "";
+
+const boton = document.getElementById("confirmar");
+
+if (formulario) {
+    boton.href = formulario;
+} else {
+    boton.addEventListener("click", function(e) {
+        e.preventDefault();
+        alert("Las confirmaciones estarán disponibles próximamente.");
+    });
+}
+
+
+// CUENTA ATRÁS
+
+const boda = new Date(
+    "2027-09-03T18:30:00+02:00"
+).getTime();
+
+function actualizarContador() {
+
+    const diferencia = Math.max(
+        0, boda - Date.now()
+    );
+
+    const dias = Math.floor(
+        diferencia / 86400000
+    );
+
+    const horas = Math.floor(
+        diferencia / 3600000 % 24
+    );
+
+    const minutos = Math.floor(
+        diferencia / 60000 % 60
+    );
+
+    const segundos = Math.floor(
+        diferencia / 1000 % 60
+    );
+
+    document.getElementById("dias").textContent =
+        dias;
+
+    document.getElementById("horas").textContent =
+        String(horas).padStart(2, "0");
+
+    document.getElementById("minutos").textContent =
+        String(minutos).padStart(2, "0");
+
+    document.getElementById("segundos").textContent =
+        String(segundos).padStart(2, "0");
+}
+
+actualizarContador();
+setInterval(actualizarContador, 1000);
+
+</script>
+
+</body>
+</html>
