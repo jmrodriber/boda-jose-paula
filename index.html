@@ -1,20 +1,33 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>José & Paula | Nuestra boda</title>
+<meta name="theme-color" content="#F7F4ED">
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<title>José & Paula | 03.09.2027</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 
+/* ===================================
+   CONFIGURACIÓN GENERAL
+=================================== */
+
 :root {
     --crema: #F7F4ED;
+    --blanco: #FFFDF8;
     --verde: #626D50;
+    --verde-oscuro: #414B37;
     --dorado: #B39B72;
     --texto: #45483F;
+    --borde: #DCD6C9;
 }
 
 * {
@@ -25,14 +38,16 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 85px;
 }
 
 body {
     background: var(--crema);
     color: var(--texto);
     font-family: 'Montserrat', sans-serif;
-    text-align: center;
+    font-weight: 400;
     line-height: 1.8;
+    text-align: center;
 }
 
 h1, h2, h3 {
@@ -41,78 +56,46 @@ h1, h2, h3 {
 }
 
 h2 {
-    font-size: 48px;
+    font-size: clamp(42px, 6vw, 65px);
     color: var(--verde);
-    margin-bottom: 20px;
+    line-height: 1.1;
+    margin: 20px 0 30px;
+}
+
+h3 {
+    font-size: 34px;
+    color: var(--verde);
 }
 
 p {
     font-size: 14px;
-    max-width: 600px;
+    max-width: 650px;
     margin: 15px auto;
 }
 
+a {
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
 section {
-    padding: 85px 25px;
+    padding: 100px 25px;
+}
+
+.contenedor {
+    max-width: 1100px;
+    margin: auto;
 }
 
 .etiqueta {
-    font-size: 11px;
+    font-size: 10px;
     letter-spacing: 5px;
     text-transform: uppercase;
-}
-
-.portada {
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: radial-gradient(
-        ellipse at center,
-        #faf8f2,
-        #e6e5d7
-    );
-    position: relative;
-}
-
-.marco {
-    position: absolute;
-    inset: 20px;
-    border: 1px solid var(--dorado);
-    pointer-events: none;
-}
-
-.iniciales {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 45px;
-    color: var(--dorado);
-    margin-bottom: 35px;
-}
-
-.portada h1 {
-    font-size: clamp(65px, 12vw, 115px);
-    line-height: 1.1;
-    color: var(--verde);
-    font-style: italic;
-    margin: 25px 0;
-}
-
-.fecha {
-    letter-spacing: 7px;
-    font-size: 18px;
-}
-
-.flecha {
-    margin-top: 60px;
-    color: var(--verde);
-    font-size: 25px;
-    text-decoration: none;
-    animation: bajar 2s infinite;
-}
-
-@keyframes bajar {
-    50% { transform: translateY(10px); }
+    font-weight: 500;
 }
 
 .separador {
@@ -131,41 +114,215 @@ section {
     color: white;
 }
 
+.blanco {
+    background: var(--blanco);
+}
+
+
+/* ===================================
+   MENÚ DE NAVEGACIÓN
+=================================== */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--crema);
+    border-bottom: 1px solid var(--borde);
+}
+
+.nav-contenido {
+    max-width: 1400px;
+    margin: auto;
+    min-height: 75px;
+    padding: 10px 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 30px;
+    font-style: italic;
+    color: var(--verde);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.menu a {
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+.menu a:hover {
+    color: var(--dorado);
+}
+
+.menu .nav-confirmar {
+    background: var(--verde);
+    color: white;
+    padding: 10px 18px;
+}
+
+.menu .nav-confirmar:hover {
+    background: var(--verde-oscuro);
+    color: white;
+}
+
+.menu-movil {
+    display: none;
+    border: 0;
+    background: transparent;
+    font-size: 27px;
+    color: var(--verde);
+}
+
+
+/* ===================================
+   PORTADA
+=================================== */
+
+.portada {
+    min-height: 85svh;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(0,0,0,0.08),
+            rgba(0,0,0,0.12) 40%,
+            rgba(0,0,0,0.60)
+        ),
+        url('nosotros.jpg');
+
+    background-color: #89907D;
+    background-size: cover;
+    background-position: center 45%;
+    background-repeat: no-repeat;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+
+    padding: 70px 25px 85px;
+    position: relative;
+    color: white;
+}
+
+.portada h1 {
+    font-size: clamp(65px, 10vw, 135px);
+    line-height: 0.95;
+    font-style: italic;
+    margin: 25px 0;
+    text-shadow: 0 3px 20px rgba(0,0,0,0.25);
+}
+
+.portada .etiqueta {
+    font-size: 11px;
+    letter-spacing: 7px;
+}
+
+.fecha {
+    font-size: 17px;
+    letter-spacing: 7px;
+}
+
+.portada .separador {
+    background: rgba(255,255,255,0.8);
+    margin: 15px auto 25px;
+}
+
+.flecha {
+    display: inline-block;
+    color: white;
+    font-size: 25px;
+    text-decoration: none;
+    margin-top: 35px;
+    animation: bajar 2s infinite;
+}
+
+@keyframes bajar {
+    50% {
+        transform: translateY(8px);
+    }
+}
+
+
+/* ===================================
+   BIENVENIDA
+=================================== */
+
+.bienvenida {
+    max-width: 750px;
+    margin: auto;
+}
+
+.monograma {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    color: var(--dorado);
+    font-size: 55px;
+}
+
+.texto-grande {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 27px;
+    line-height: 1.5;
+}
+
+
+/* ===================================
+   CUENTA ATRÁS
+=================================== */
+
 .contador {
     display: flex;
     justify-content: center;
-    gap: clamp(12px, 4vw, 40px);
-    margin-top: 35px;
+    gap: clamp(15px, 6vw, 65px);
+    margin: 40px auto 10px;
 }
 
 .numero {
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: clamp(35px, 8vw, 65px);
+    font-size: clamp(38px, 7vw, 75px);
     line-height: 1.2;
+    font-weight: 300;
 }
 
 .unidad {
     font-size: 10px;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
     text-transform: uppercase;
 }
 
-.icono {
-    font-size: 38px;
-    color: var(--dorado);
-    margin-bottom: 15px;
-}
+
+/* ===================================
+   BOTONES
+=================================== */
 
 .boton {
     display: inline-block;
+    padding: 14px 28px;
+    margin-top: 25px;
+
     background: var(--verde);
     color: white;
-    padding: 14px 30px;
-    margin-top: 25px;
-    text-decoration: none;
-    font-size: 11px;
-    letter-spacing: 2px;
+
     border: 1px solid var(--verde);
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+
     transition: 0.3s;
 }
 
@@ -176,8 +333,8 @@ section {
 
 .boton-claro {
     background: var(--crema);
-    color: var(--verde);
     border-color: var(--crema);
+    color: var(--verde);
 }
 
 .boton-claro:hover {
@@ -185,211 +342,527 @@ section {
     color: white;
 }
 
+
+/* ===================================
+   CEREMONIA Y CELEBRACIÓN
+=================================== */
+
+.eventos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 50px;
+    margin-top: 60px;
+}
+
 .evento {
-    max-width: 650px;
-    margin: 35px auto;
-    padding: 35px 20px;
-    border: 1px solid #d6cebd;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.evento-imagen {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    margin: 25px 0;
+    mix-blend-mode: multiply;
 }
 
 .evento h3 {
-    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.nombre-lugar {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 29px;
     color: var(--verde);
+    line-height: 1.2;
 }
 
-.horario {
-    max-width: 350px;
-    margin: 40px auto;
+.evento .etiqueta {
+    color: var(--dorado);
 }
 
-.hora {
-    padding: 20px;
-    border-bottom: 1px solid #d6cebd;
+.evento p {
+    margin: 10px auto;
 }
 
-.hora strong {
-    color: var(--verde);
+.hora-evento {
+    font-size: 17px;
     letter-spacing: 3px;
 }
 
-.foto {
-    display: block;
-    width: 100%;
-    max-height: 650px;
-    object-fit: cover;
+
+/* ===================================
+   PROGRAMA
+=================================== */
+
+.timeline {
+    position: relative;
+    max-width: 650px;
+    margin: 50px auto 0;
 }
 
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    bottom: 15px;
+    left: 50%;
+    width: 1px;
+    background: var(--dorado);
+}
+
+.timeline-evento {
+    position: relative;
+    width: 50%;
+    padding: 25px 35px;
+    text-align: right;
+}
+
+.timeline-evento:nth-child(even) {
+    margin-left: 50%;
+    text-align: left;
+}
+
+.timeline-evento::after {
+    content: "";
+    position: absolute;
+    right: -5px;
+    top: 45px;
+    width: 10px;
+    height: 10px;
+    background: var(--dorado);
+    border-radius: 50%;
+}
+
+.timeline-evento:nth-child(even)::after {
+    right: auto;
+    left: -5px;
+}
+
+.timeline-evento h3 {
+    font-size: 29px;
+    line-height: 1.2;
+}
+
+.timeline-evento p {
+    font-size: 12px;
+}
+
+.timeline-hora {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--verde);
+    font-weight: 600;
+}
+
+
+/* ===================================
+   FOTOGRAFÍA INTERMEDIA
+=================================== */
+
+.foto-pareja {
+    padding: 0;
+    height: 500px;
+    background:
+        linear-gradient(
+            rgba(0,0,0,0.20),
+            rgba(0,0,0,0.20)
+        ),
+        url('nosotros.jpg');
+
+    background-color: var(--verde);
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.foto-pareja h2 {
+    color: white;
+    font-style: italic;
+    font-size: clamp(40px, 7vw, 80px);
+    padding: 25px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.35);
+}
+
+
+/* ===================================
+   INFORMACIÓN PRÁCTICA
+=================================== */
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+    margin-top: 40px;
+}
+
+.info-card {
+    border: 1px solid var(--borde);
+    padding: 40px 25px;
+}
+
+.info-card h3 {
+    margin-bottom: 15px;
+}
+
+.info-icono {
+    font-size: 30px;
+    color: var(--dorado);
+}
+
+
+/* ===================================
+   PREGUNTAS FRECUENTES
+=================================== */
+
+.faq {
+    max-width: 750px;
+    margin: 40px auto 0;
+    text-align: left;
+}
+
+details {
+    border-bottom: 1px solid var(--borde);
+    padding: 22px 0;
+}
+
+summary {
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--verde);
+    padding-right: 10px;
+}
+
+details p {
+    margin: 15px 0 0;
+    font-size: 13px;
+}
+
+
+/* ===================================
+   PIE DE PÁGINA
+=================================== */
+
 footer {
-    padding: 60px 20px;
+    padding: 75px 25px;
 }
 
 footer h2 {
     font-style: italic;
+    font-size: 65px;
+}
+
+footer .fecha {
+    font-size: 12px;
+    letter-spacing: 5px;
+}
+
+.volver {
+    display: inline-block;
+    margin-top: 25px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+
+/* ===================================
+   ANIMACIONES
+=================================== */
+
+.reveal {
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s ease;
+}
+
+.animaciones .reveal:not(.visible) {
+    opacity: 0;
+    transform: translateY(25px);
+}
+
+
+/* ===================================
+   MÓVILES
+=================================== */
+
+@media (max-width: 850px) {
+
+    .nav-contenido {
+        padding: 10px 20px;
+        min-height: 65px;
+    }
+
+    .menu-movil {
+        display: block;
+    }
+
+    .menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--crema);
+        flex-direction: column;
+        padding: 30px 20px;
+        gap: 25px;
+        border-bottom: 1px solid var(--borde);
+    }
+
+    .menu.abierto {
+        display: flex;
+    }
+
+    .eventos,
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .eventos {
+        gap: 75px;
+    }
+
+    section {
+        padding: 70px 22px;
+    }
+
+    .portada {
+        min-height: calc(100svh - 65px);
+        background-position: center;
+        padding-bottom: 60px;
+    }
+
+    .portada h1 {
+        font-size: clamp(55px, 14vw, 85px);
+    }
+
+    .portada .etiqueta {
+        letter-spacing: 4px;
+    }
+
+    .fecha {
+        font-size: 14px;
+        letter-spacing: 4px;
+    }
+
+    .unidad {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .foto-pareja {
+        height: 380px;
+    }
+
+    .timeline-evento {
+        padding: 20px 18px;
+    }
+
+    .timeline-evento h3 {
+        font-size: 25px;
+    }
+
+    footer h2 {
+        font-size: 52px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .flecha {
+        animation: none;
+    }
+
+    .reveal {
+        transition: none;
+    }
+
+    .animaciones .reveal:not(.visible) {
+        opacity: 1;
+        transform: none;
+    }
+
 }
 
 </style>
+
 </head>
 
-<body>
 
-<!-- PORTADA -->
+<body id="inicio">
 
-<section class="portada">
-    <div class="marco"></div>
 
-    <div class="iniciales">J &amp; P</div>
+<!-- =================================
+     NAVEGACIÓN
+================================== -->
 
-    <div class="etiqueta">Nos casamos</div>
+<nav>
+
+    <div class="nav-contenido">
+
+        <a class="logo" href="#inicio">
+            José &amp; Paula
+        </a>
+
+        <button class="menu-movil"
+                id="menuBoton"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+                aria-controls="menu">
+            ☰
+        </button>
+
+        <div class="menu" id="menu">
+
+            <a href="#bienvenida">Bienvenida</a>
+
+            <a href="#lugares">La boda</a>
+
+            <a href="#programa">Programa</a>
+
+            <a href="#informacion">Información</a>
+
+            <a href="#preguntas">Preguntas frecuentes</a>
+
+            <a class="nav-confirmar" href="#confirmacion">
+                Confirmar asistencia
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =================================
+     PORTADA
+================================== -->
+
+<header class="portada">
+
+    <div class="etiqueta">
+        Nos casamos
+    </div>
 
     <h1>José &amp; Paula</h1>
 
     <div class="separador"></div>
 
-    <div class="fecha">03 · 09 · 2027</div>
+    <div class="fecha">
+        03 · 09 · 2027
+    </div>
 
-    <a class="flecha" href="#bienvenida"
-       aria-label="Continuar">↓</a>
-</section>
+    <p>Sevilla, España</p>
+
+    <a class="flecha"
+       href="#bienvenida"
+       aria-label="Descubrir nuestra boda">
+        ↓
+    </a>
+
+</header>
 
 
-<!-- BIENVENIDA -->
+<!-- =================================
+     BIENVENIDA
+================================== -->
 
 <section id="bienvenida">
 
-    <div class="etiqueta">Nuestra boda</div>
+    <div class="bienvenida reveal">
 
-    <div class="separador"></div>
+        <div class="monograma">
+            J &amp; P
+        </div>
 
-    <h2>¡Nos casamos!</h2>
+        <div class="etiqueta">
+            Bienvenidos
+        </div>
 
-    <p>
-        Hay momentos en la vida que son especiales
-        por sí solos, pero compartirlos con las
-        personas que queremos los hace inolvidables.
-    </p>
+        <h2>¡Nos casamos!</h2>
 
-    <p>
-        Nos encantaría que nos acompañaras
-        en el comienzo de esta nueva etapa.
-    </p>
+        <div class="separador"></div>
 
-    <p>¡Te esperamos!</p>
+        <p class="texto-grande">
+
+            Hay momentos en la vida que son
+            especiales por sí solos, pero
+            compartirlos con las personas
+            que queremos los hace inolvidables.
+
+        </p>
+
+        <p>
+
+            Estamos deseando celebrar con vosotros
+            el comienzo de esta nueva etapa.
+            Hemos creado este pequeño espacio
+            para compartir todos los detalles
+            de nuestro gran día.
+
+        </p>
+
+        <p>
+
+            ¡Nos hace muchísima ilusión
+            que forméis parte de él!
+
+        </p>
+
+    </div>
 
 </section>
 
 
-<!-- CUENTA ATRÁS -->
+<!-- =================================
+     CUENTA ATRÁS
+================================== -->
 
 <section class="verde">
 
-    <div class="etiqueta">Cada vez queda menos</div>
+    <div class="reveal">
 
-    <h2>Para nuestro gran día</h2>
-
-    <div class="contador">
-
-        <div>
-            <div class="numero" id="dias">00</div>
-            <div class="unidad">Días</div>
+        <div class="etiqueta">
+            Cada vez queda menos
         </div>
 
-        <div>
-            <div class="numero" id="horas">00</div>
-            <div class="unidad">Horas</div>
-        </div>
+        <h2>Para el gran día</h2>
 
-        <div>
-            <div class="numero" id="minutos">00</div>
-            <div class="unidad">Minutos</div>
-        </div>
+        <div class="contador">
 
-        <div>
-            <div class="numero" id="segundos">00</div>
-            <div class="unidad">Segundos</div>
-        </div>
+            <div>
+                <div class="numero" id="dias">00</div>
+                <div class="unidad">Días</div>
+            </div>
 
-    </div>
+            <div>
+                <div class="numero" id="horas">00</div>
+                <div class="unidad">Horas</div>
+            </div>
 
-</section>
+            <div>
+                <div class="numero" id="minutos">00</div>
+                <div class="unidad">Minutos</div>
+            </div>
 
+            <div>
+                <div class="numero" id="segundos">00</div>
+                <div class="unidad">Segundos</div>
+            </div>
 
-<!-- LUGARES -->
-
-<section>
-
-    <div class="etiqueta">Dónde y cuándo</div>
-
-    <h2>El gran día</h2>
-
-    <div class="evento">
-
-        <div class="icono">♧</div>
-
-        <h3>La ceremonia</h3>
-
-        <p>Iglesia de San Sebastián</p>
-
-        <p>Viernes, 3 de septiembre de 2027</p>
-
-        <p><strong>18:30 h</strong></p>
-
-    </div>
-
-    <div class="evento">
-
-        <div class="icono">♧</div>
-
-        <h3>La celebración</h3>
-
-<img src="hacienda.png"
-     alt="Ilustración de Hacienda Los Ángeles"
-     style="width:100%; margin:25px 0; border-radius:4px;"
-     loading="lazy">
-
-<h3>Hacienda Los Ángeles</h3>
-
-<p>
-    Después de la ceremonia, celebraremos
-    juntos este día tan especial.
-</p>
-
-<a class="boton"
-   href="https://www.google.com/maps/search/?api=1&query=Hacienda+Los+Angeles+Sevilla"
-   target="_blank"
-   rel="noopener noreferrer">
-    CÓMO LLEGAR
-</a>
-
-    </div>
-
-</section>
-
-
-<!-- ITINERARIO -->
-
-<section>
-
-    <div class="etiqueta">Un día inolvidable</div>
-
-    <h2>El itinerario</h2>
-
-    <div class="horario">
-
-        <div class="hora">
-            <strong>18:30 H</strong>
-            <p>Ceremonia religiosa</p>
-        </div>
-
-        <div class="hora">
-            <p>Cóctel de bienvenida</p>
-        </div>
-
-        <div class="hora">
-            <p>Banquete</p>
-        </div>
-
-        <div class="hora">
-            <p>¡Que empiece la fiesta!</p>
         </div>
 
     </div>
@@ -397,85 +870,460 @@ footer h2 {
 </section>
 
 
-<!-- TRANSPORTE -->
+<!-- =================================
+     CEREMONIA Y CELEBRACIÓN
+================================== -->
 
-<section>
+<section id="lugares">
 
-    <h2>Transporte</h2>
+    <div class="contenedor reveal">
 
-    <p>
-        Próximamente os informaremos sobre
-        las opciones de transporte y los horarios.
-    </p>
+        <div class="etiqueta">
+            Viernes, 3 de septiembre de 2027
+        </div>
+
+        <h2>El gran día</h2>
+
+        <div class="separador"></div>
+
+        <div class="eventos">
+
+            <!-- IGLESIA -->
+
+            <article class="evento">
+
+                <div class="etiqueta">
+                    El sí, quiero
+                </div>
+
+                <h3>La ceremonia</h3>
+
+                <img
+                    class="evento-imagen"
+                    src="iglesia.png"
+                    alt="Ilustración de la Iglesia de San Sebastián"
+                    loading="lazy"
+                    onerror="this.hidden=true; this.style.display='none';"
+                >
+
+                <div class="nombre-lugar">
+                    Iglesia de San Sebastián
+                </div>
+
+                <p>Sevilla</p>
+
+                <p class="hora-evento">
+                    18:30 H
+                </p>
+
+                <a class="boton"
+                   href="https://www.google.com/maps/search/?api=1&query=Iglesia+San+Sebastian+Sevilla"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    CÓMO LLEGAR
+
+                </a>
+
+            </article>
+
+
+            <!-- HACIENDA -->
+
+            <article class="evento">
+
+                <div class="etiqueta">
+                    Brindemos juntos
+                </div>
+
+                <h3>La celebración</h3>
+
+                <img
+                    class="evento-imagen"
+                    src="hacienda.png"
+                    alt="Ilustración de Hacienda Los Ángeles"
+                    loading="lazy"
+                >
+
+                <div class="nombre-lugar">
+                    Hacienda Los Ángeles
+                </div>
+
+                <p>
+
+                    Después de la ceremonia,
+                    celebraremos juntos este día
+                    tan especial.
+
+                </p>
+
+                <a class="boton"
+                   href="https://www.google.com/maps/search/?api=1&query=Hacienda+Los+Angeles+Sevilla"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    CÓMO LLEGAR
+
+                </a>
+
+            </article>
+
+        </div>
+
+    </div>
 
 </section>
 
 
-<!-- CONFIRMACIÓN -->
+<!-- =================================
+     PROGRAMA
+================================== -->
 
-<section class="verde">
+<section id="programa" class="blanco">
 
-    <div class="etiqueta">Contamos contigo</div>
+    <div class="contenedor reveal">
 
-    <h2>¿Nos acompañas?</h2>
+        <div class="etiqueta">
+            Un día para recordar
+        </div>
 
-    <p>
-        Nos hace mucha ilusión celebrar
-        este día contigo.
-    </p>
+        <h2>Programa de la boda</h2>
 
-    <p>
-        Por favor, confirma tu asistencia
-        a través de nuestro formulario.
-    </p>
+        <div class="separador"></div>
 
-    <a class="boton boton-claro"
-       id="confirmar"
-       href="#"
-       target="_blank"
-       rel="noopener noreferrer">
-        CONFIRMAR ASISTENCIA
-    </a>
+        <div class="timeline">
+
+            <div class="timeline-evento">
+
+                <div class="timeline-hora">
+                    18:30 H
+                </div>
+
+                <h3>Ceremonia</h3>
+
+                <p>
+                    El momento del sí, quiero.
+                </p>
+
+            </div>
+
+            <div class="timeline-evento">
+
+                <h3>Cóctel</h3>
+
+                <p>
+                    El primer brindis juntos.
+                </p>
+
+            </div>
+
+            <div class="timeline-evento">
+
+                <h3>Banquete</h3>
+
+                <p>
+                    Una cena muy especial.
+                </p>
+
+            </div>
+
+            <div class="timeline-evento">
+
+                <h3>Primer baile</h3>
+
+                <p>
+                    Que empiece la fiesta.
+                </p>
+
+            </div>
+
+            <div class="timeline-evento">
+
+                <h3>Fiesta</h3>
+
+                <p>
+                    Música, baile y mucha diversión.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </section>
 
 
-<!-- DESPEDIDA -->
+<!-- =================================
+     FOTO INTERMEDIA
+================================== -->
+
+<section class="foto-pareja">
+
+    <h2>
+        Lo mejor está por llegar
+    </h2>
+
+</section>
+
+
+<!-- =================================
+     INFORMACIÓN PRÁCTICA
+================================== -->
+
+<section id="informacion">
+
+    <div class="contenedor reveal">
+
+        <div class="etiqueta">
+            Todo lo que necesitas saber
+        </div>
+
+        <h2>Información útil</h2>
+
+        <div class="separador"></div>
+
+        <div class="info-grid">
+
+            <article class="info-card">
+
+                <div class="info-icono">♧</div>
+
+                <h3>Transporte</h3>
+
+                <p>
+
+                    Próximamente compartiremos
+                    toda la información sobre
+                    las opciones de transporte
+                    y los horarios.
+
+                </p>
+
+            </article>
+
+            <article class="info-card">
+
+                <div class="info-icono">⌂</div>
+
+                <h3>Dónde alojarse</h3>
+
+                <p>
+
+                    Para quienes vengáis de fuera,
+                    compartiremos recomendaciones
+                    de alojamiento para que podáis
+                    disfrutar de la boda con
+                    total tranquilidad.
+
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     PREGUNTAS FRECUENTES
+================================== -->
+
+<section id="preguntas" class="blanco">
+
+    <div class="contenedor reveal">
+
+        <div class="etiqueta">
+            Resolvemos tus dudas
+        </div>
+
+        <h2>Preguntas frecuentes</h2>
+
+        <div class="faq">
+
+            <details>
+
+                <summary>
+                    ¿Cuándo es la boda?
+                </summary>
+
+                <p>
+                    El viernes 3 de septiembre de 2027.
+                    La ceremonia comenzará a las 18:30 h.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    ¿Dónde se celebra?
+                </summary>
+
+                <p>
+                    La ceremonia tendrá lugar en la
+                    Iglesia de San Sebastián y,
+                    posteriormente, celebraremos
+                    la boda en Hacienda Los Ángeles.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    ¿Cómo confirmo mi asistencia?
+                </summary>
+
+                <p>
+                    A través del formulario de confirmación
+                    disponible en esta misma web.
+                    Debes rellenar una respuesta por invitado.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    ¿Y si tengo alguna alergia o intolerancia?
+                </summary>
+
+                <p>
+                    Puedes indicarnos cualquier necesidad
+                    alimentaria en el formulario de
+                    confirmación de asistencia.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    ¿Habrá servicio de autobús?
+                </summary>
+
+                <p>
+                    Estamos organizando las opciones
+                    de transporte. Actualizaremos
+                    esta información cuando esté confirmada.
+                </p>
+
+            </details>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     CONFIRMACIÓN
+================================== -->
+
+<section id="confirmacion" class="verde">
+
+    <div class="reveal">
+
+        <div class="etiqueta">
+            Contamos contigo
+        </div>
+
+        <h2>¿Nos acompañas?</h2>
+
+        <p class="texto-grande">
+
+            Nuestro día no sería el mismo sin vosotros.
+
+        </p>
+
+        <p>
+
+            Nos ayudaría muchísimo que confirmaras
+            tu asistencia a través de nuestro
+            formulario.
+
+        </p>
+
+        <a class="boton boton-claro"
+           id="confirmar"
+           href="#confirmacion"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            CONFIRMAR ASISTENCIA
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     DESPEDIDA
+================================== -->
 
 <footer>
 
-    <div class="etiqueta">Con todo nuestro cariño</div>
+    <div class="etiqueta">
+        Con todo nuestro cariño
+    </div>
 
     <h2>José &amp; Paula</h2>
 
     <div class="separador"></div>
 
-    <p>03 · 09 · 2027</p>
+    <div class="fecha">
+        03 · 09 · 2027
+    </div>
 
-    <p>¡Nos vemos muy pronto!</p>
+    <p>
+        ¡Nos vemos muy pronto!
+    </p>
+
+    <a class="volver" href="#inicio">
+        ↑ VOLVER ARRIBA
+    </a>
 
 </footer>
 
 
 <script>
 
-// ENLACE DE GOOGLE FORMS
+/* ===================================
+   CONFIGURACIÓN GOOGLE FORMS
+=================================== */
 
 const formulario = "";
 
-const boton = document.getElementById("confirmar");
+const confirmar = document.getElementById("confirmar");
 
 if (formulario) {
-    boton.href = formulario;
+
+    confirmar.href = formulario;
+
 } else {
-    boton.addEventListener("click", function(e) {
+
+    confirmar.addEventListener("click", function(e) {
+
         e.preventDefault();
-        alert("Las confirmaciones estarán disponibles próximamente.");
+
+        alert(
+            "Las confirmaciones estarán disponibles próximamente."
+        );
+
     });
+
 }
 
 
-// CUENTA ATRÁS
+/* ===================================
+   CUENTA ATRÁS
+=================================== */
 
 const boda = new Date(
     "2027-09-03T18:30:00+02:00"
@@ -484,7 +1332,8 @@ const boda = new Date(
 function actualizarContador() {
 
     const diferencia = Math.max(
-        0, boda - Date.now()
+        0,
+        boda - Date.now()
     );
 
     const dias = Math.floor(
@@ -514,10 +1363,105 @@ function actualizarContador() {
 
     document.getElementById("segundos").textContent =
         String(segundos).padStart(2, "0");
+
 }
 
 actualizarContador();
+
 setInterval(actualizarContador, 1000);
+
+
+/* ===================================
+   MENÚ MÓVIL
+=================================== */
+
+const menuBoton = document.getElementById("menuBoton");
+
+const menu = document.getElementById("menu");
+
+function cerrarMenu() {
+
+    menu.classList.remove("abierto");
+
+    menuBoton.textContent = "☰";
+
+    menuBoton.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+}
+
+menuBoton.addEventListener("click", function() {
+
+    const abierto = menu.classList.toggle("abierto");
+
+    menuBoton.textContent = abierto ? "✕" : "☰";
+
+    menuBoton.setAttribute(
+        "aria-expanded",
+        String(abierto)
+    );
+
+});
+
+document.querySelectorAll(".menu a").forEach(function(enlace) {
+
+    enlace.addEventListener("click", cerrarMenu);
+
+});
+
+document.addEventListener("keydown", function(e) {
+
+    if (e.key === "Escape") {
+
+        cerrarMenu();
+
+    }
+
+});
+
+
+/* ===================================
+   ANIMACIONES AL DESPLAZARSE
+=================================== */
+
+if ("IntersectionObserver" in window &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+    document.body.classList.add("animaciones");
+
+    const observer = new IntersectionObserver(
+
+        function(entries) {
+
+            entries.forEach(function(entry) {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.08
+        }
+
+    );
+
+    document.querySelectorAll(".reveal").forEach(function(elemento) {
+
+        observer.observe(elemento);
+
+    });
+
+}
 
 </script>
 
