@@ -200,13 +200,13 @@ nav {
             to bottom,
             rgba(0,0,0,0.08),
             rgba(0,0,0,0.12) 40%,
-            rgba(0,0,0,0.60)
+            rgba(0,0,0,0.45)
         ),
-        url('./nosotros.jpeg');
+        url('./pedida.png');
 
     background-color: #89907D;
     background-size: cover;
-    background-position: center top;
+    background-position: center center;
     background-repeat: no-repeat;
 
     display: flex;
@@ -642,7 +642,7 @@ footer .fecha {
 
     .portada {
         min-height: calc(100svh - 65px);
-        background-position: center top;
+        background-position: center center;
         padding-bottom: 60px;
     }
 
@@ -749,7 +749,7 @@ footer .fecha {
 
             <a href="#preguntas">Preguntas frecuentes</a>
 
-            <a class="nav-confirmar" href="#confirmacion">
+            <a class="nav-confirmar" href="https://docs.google.com/forms/d/e/1FAIpQLScjW58_cNBtN88BIppFilib6eT0Rvyv_1mGi_MRNiiSImvk9g/viewform?usp=header" target="_blank" rel="noopener noreferrer">
                 Confirmar asistencia
             </a>
 
@@ -1263,7 +1263,7 @@ footer .fecha {
 
         <a class="boton boton-claro"
            id="confirmar"
-           href="#confirmacion"
+           href="https://docs.google.com/forms/d/e/1FAIpQLScjW58_cNBtN88BIppFilib6eT0Rvyv_1mGi_MRNiiSImvk9g/viewform?usp=header"
            target="_blank"
            rel="noopener noreferrer">
 
@@ -1306,33 +1306,6 @@ footer .fecha {
 
 
 <script>
-
-/* ===================================
-   CONFIGURACIÓN GOOGLE FORMS
-=================================== */
-
-const formulario = "https://docs.google.com/forms/d/e/1FAIpQLScjW58_cNBtN88BIppFilib6eT0Rvyv_1mGi_MRNiiSImvk9g/viewform?usp=header";";
-
-const confirmar = document.getElementById("confirmar");
-
-if (formulario) {
-
-    confirmar.href = formulario;
-
-} else {
-
-    confirmar.addEventListener("click", function(e) {
-
-        e.preventDefault();
-
-        alert(
-            "Las confirmaciones estarán disponibles próximamente."
-        );
-
-    });
-
-}
-
 
 /* ===================================
    CUENTA ATRÁS
